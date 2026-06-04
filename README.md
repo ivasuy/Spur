@@ -12,6 +12,12 @@ Built for the Spur Founding Full-Stack Engineer take-home.
 - **LLM:** OpenRouter (OpenAI-compatible) — one key, any model. A no-key `mock`
   provider is included so the app runs end-to-end without credentials.
 
+## Submission links
+
+- **GitHub repository:** <https://github.com/ivasuy/Spur>
+- **Deployed app:** <https://spur-lilac.vercel.app/>
+- **Backend health:** <https://spur-chat-backend-vkw8.onrender.com/health>
+
 ---
 
 ## Quick start
@@ -167,9 +173,12 @@ Edit `backend/.env`:
 
 ```bash
 LLM_PROVIDER=openrouter
-OPENROUTER_API_KEY=your_openrouter_key_here
+OPENROUTER_API_KEY=
 OPENROUTER_MODEL=openai/gpt-4o-mini
 ```
+
+Paste the OpenRouter key after `OPENROUTER_API_KEY=` in your local
+`backend/.env`. Do not commit `.env`.
 
 Then run:
 
@@ -217,24 +226,24 @@ from the repository and set these environment variables in the Render dashboard:
 ```bash
 NODE_VERSION=22.13.0
 PORT=4000
-CORS_ORIGIN=https://your-frontend-domain.vercel.app
+CORS_ORIGIN=https://spur-lilac.vercel.app
 DATABASE_PATH=./data/chat.sqlite
 LLM_PROVIDER=openrouter
 OPENROUTER_MODEL=openai/gpt-4o-mini
-OPENROUTER_API_KEY=your_openrouter_key_here
+OPENROUTER_API_KEY=<set in Render dashboard>
 ```
 
 Frontend: deploy the `frontend/` directory to Vercel and set:
 
 ```bash
-VITE_API_URL=https://your-render-backend.onrender.com
+VITE_API_URL=https://spur-chat-backend-vkw8.onrender.com
 ```
 
-Before submitting, fill in the actual URLs:
+Live URLs for this submission:
 
-- GitHub repository: `https://github.com/<your-user>/<your-repo>`
-- Deployed frontend: `https://<your-project>.vercel.app`
-- Backend health check: `https://<your-render-backend>.onrender.com/health`
+- GitHub repository: <https://github.com/ivasuy/Spur>
+- Deployed frontend: <https://spur-lilac.vercel.app/>
+- Backend health check: <https://spur-chat-backend-vkw8.onrender.com/health>
 
 ## Trade-offs and future work
 
