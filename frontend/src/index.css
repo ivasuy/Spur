@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — Framer-style dark canvas system.
+   Mapped from the supplied DESIGN spec into Tailwind v4 theme variables so
+   utilities like `bg-canvas`, `text-ink-muted`, `rounded-pill` are available.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-canvas: #090909;
+  --color-surface-1: #141414;
+  --color-surface-2: #1c1c1c;
+  --color-hairline: #262626;
+  --color-hairline-soft: #1a1a1a;
+
+  --color-ink: #ffffff;
+  --color-ink-muted: #999999;
+
+  --color-accent: #0099ff;
+
+  --color-grad-magenta: #d44df0;
+  --color-grad-violet: #6a4cf5;
+  --color-grad-orange: #ff7a3d;
+  --color-grad-coral: #ff5577;
+  --color-success: #22c55e;
+
+  --font-display: "Geist", "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-xl: 20px;
+  --radius-xxl: 30px;
+  --radius-pill: 100px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    /* The Inter character variants that give the spec its bespoke body voice. */
+    font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Single chromatic accent — selection halo, per spec. */
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: #ffffff;
+  }
+
+  /* Slim, on-brand scrollbars for the chat transcript. */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-hairline);
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  /* Display headline tracking — aggressive negative letter-spacing is the
+     brand signature. Scales by size class. */
+  .tracking-display {
+    letter-spacing: -0.045em;
+  }
+  .tracking-display-tight {
+    letter-spacing: -0.05em;
+  }
+
+  /* Level-2 "light-edge + drop" elevation used for floating cards. */
+  .elev-float {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Level-3 blue focus ring. */
+  .ring-focus {
+    box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.45);
+  }
+}

@@ -1,0 +1,30 @@
+# Render blueprint for the backend API.
+# Deploy: push to GitHub, then "New + > Blueprint" in Render and point it here.
+# Remember to set OPENROUTER_API_KEY in the Render dashboard (it's marked
+# sync:false so it is never committed).
+services:
+  - type: web
+    name: spur-chat-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install && npm run build
+    # Migrate + seed (idempotent) before starting the server.
+    startCommand: npm run db:setup:prod && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.0"
+      - key: PORT
+        value: "4000"
+      # Set this to your deployed frontend origin (e.g. https://your-app.vercel.app)
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_PATH
+        value: ./data/chat.sqlite
+      - key: LLM_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o-mini
+      - key: OPENROUTER_API_KEY
+        sync: false
